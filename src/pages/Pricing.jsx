@@ -11,7 +11,7 @@ const clinic = [
   ['Acupuncture', '30 mins', '£40'],
   ['Sports massage (including deep soft tissue)', '', '£40'],
   ['Hydrotherapy', '1 hour', '£80'],
-  ['Home visit (Midlothian)', '', '£55'],
+  ['Home visit (Midlothian)', '', '£100'],
 ];
 
 const classes = [
