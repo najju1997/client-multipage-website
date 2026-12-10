@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 
 /**
- * Pinned section whose video is scrubbed by scroll position.
+ * Pinned section: the video loops while on screen; scroll advances the text steps.
  * steps: [{ label, title, text }] shown in turn as the video progresses.
  */
 export default function ScrollVideo({
@@ -32,32 +32,29 @@ export default function ScrollVideo({
     if (reduced) return undefined;
     const el = wrap.current;
     const vid = video.current;
-    let target = 0;
-    let current = 0;
     let raf = 0;
-    let active = false;
 
+    // Scroll position only drives the text steps and progress bar.
     const measure = () => {
-      const r = el.getBoundingClientRect();
-      const span = r.height - window.innerHeight;
-      target = clamp(-r.top / span, 0, 1);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const span = r.height - window.innerHeight;
+        setProgress(clamp(-r.top / span, 0, 1));
+      });
     };
-    const tick = () => {
-      current += (target - current) * 0.14;
-      if (Math.abs(target - current) < 0.0005) current = target;
-      if (vid.duration) {
-        const t = current * (vid.duration - 0.05);
-        if (Math.abs(vid.currentTime - t) > 0.02) vid.currentTime = t;
-      }
-      setProgress(current);
-      if (active) raf = requestAnimationFrame(tick);
+
+    // The video loops on its own whenever the section is on screen.
+    const play = () => {
+      const p = vid.play();
+      if (p && p.catch) p.catch(() => {});
     };
     const io = new IntersectionObserver(([entry]) => {
-      active = entry.isIntersecting;
-      cancelAnimationFrame(raf);
-      if (active) {
+      if (entry.isIntersecting) {
         measure();
-        raf = requestAnimationFrame(tick);
+        play();
+      } else {
+        vid.pause();
       }
     });
     io.observe(el);
@@ -107,7 +104,10 @@ export default function ScrollVideo({
           src={src}
           poster={poster}
           muted
+          loop
+          autoPlay
           playsInline
+          disablePictureInPicture
           preload="auto"
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover"

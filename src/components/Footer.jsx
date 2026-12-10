@@ -3,7 +3,7 @@ import logo from '../assets/everestphysiologo.png';
 import Icon from './Icons';
 import { ADDRESS_LINES, EMAIL, PHONE_DISPLAY, PHONE_HREF, BOOKING_URL } from '../config';
 
-const toTop = () => window.scrollTo({ top: 0 });
+const toTop = () => window.scrollTo({ top: 0, behavior: 'instant' });
 
 export default function Footer() {
   return (
