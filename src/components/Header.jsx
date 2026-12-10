@@ -37,9 +37,11 @@ export default function Header() {
       }`}
     >
       <div className="container-x flex h-[76px] items-center justify-between">
-        <Link to="/" className="flex items-center gap-3" aria-label="Everest Physiotherapy home">
-          <img src={logo} alt="" className="h-12 w-auto" />
-          <span className="hidden font-display text-lg font-semibold text-navy sm:block">Everest Physiotherapy</span>
+        <Link to="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="Everest Physiotherapy home">
+          <img src={logo} alt="" className="h-10 w-auto shrink-0 sm:h-12" />
+          <span className="whitespace-nowrap font-display font-semibold leading-tight text-navy [font-size:clamp(0.95rem,4.6vw,1.2rem)]">
+            Everest Physiotherapy
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
