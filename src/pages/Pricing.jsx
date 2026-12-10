@@ -1,5 +1,6 @@
 import Icon from '../components/Icons';
 import CtaBand from '../components/CtaBand';
+import Seo from '../components/Seo';
 import useReveal from '../components/useReveal';
 import { BOOKING_URL } from '../config';
 
@@ -47,6 +48,7 @@ export default function Pricing() {
   useReveal();
   return (
     <>
+      <Seo title="Physiotherapy and Class Pricing" description="Clear fees for physiotherapy assessments, follow-ups, acupuncture, sports massage, hydrotherapy, home visits, Steady and Stable and Tai Chi classes." path="/pricing" />
       <section className="bg-navy py-20 text-white lg:py-24">
         <div className="container-x max-w-4xl">
           <p className="eyebrow text-white/70">Pricing</p>

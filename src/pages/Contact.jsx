@@ -1,5 +1,6 @@
 import Icon from '../components/Icons';
 import Map from '../components/Map';
+import Seo from '../components/Seo';
 import useReveal from '../components/useReveal';
 import { ADDRESS_LINES, BOOKING_URL, EMAIL, PHONE_DISPLAY, PHONE_HREF } from '../config';
 
@@ -12,6 +13,7 @@ export default function Contact() {
   ];
   return (
     <>
+      <Seo title="Contact and Location" description="Contact Everest Physiotherapy at Cranstoun Hall, Pathhead, Midlothian EH37 5RF. Phone 07939 195465. Book an appointment or ask about classes." path="/contact" />
       <section className="bg-navy py-20 text-white lg:py-24">
         <div className="container-x max-w-4xl">
           <p className="eyebrow text-white/70">Contact</p>

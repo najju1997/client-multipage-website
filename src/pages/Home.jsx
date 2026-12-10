@@ -7,6 +7,7 @@ import ClassesFeature from '../components/ClassesFeature';
 import Reviews from '../components/Reviews';
 import Map from '../components/Map';
 import CtaBand from '../components/CtaBand';
+import Seo from '../components/Seo';
 import useReveal from '../components/useReveal';
 
 const movementSteps = [
@@ -25,6 +26,7 @@ export default function Home() {
   useReveal();
   return (
     <>
+      <Seo title="" description="Chartered, HCPC-registered physiotherapy in Pathhead, Midlothian. Musculoskeletal care, pain management, acupuncture, hydrotherapy, home visits, falls prevention and Tai Chi classes." path="/" />
       <Hero />
       <Credentials />
       <ScrollVideo

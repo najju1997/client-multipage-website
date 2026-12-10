@@ -1,6 +1,7 @@
 import profileimg from '../assets/profile.png';
 import Icon from '../components/Icons';
 import CtaBand from '../components/CtaBand';
+import Seo from '../components/Seo';
 import useReveal from '../components/useReveal';
 
 const points = [
@@ -14,6 +15,7 @@ export default function About() {
   useReveal();
   return (
     <>
+      <Seo title="About Rada Prajapati, Chartered Physiotherapist" description="Meet Rada Prajapati, a Chartered Physiotherapist (MCSP, HCPC registered) with over 17 years of experience in musculoskeletal, neurological and sports rehabilitation." path="/about" />
       <section className="bg-navy py-20 text-white lg:py-24">
         <div className="container-x grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">

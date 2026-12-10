@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import Icon from '../components/Icons';
 import ScrollVideo from '../components/ScrollVideo';
 import CtaBand from '../components/CtaBand';
+import Seo from '../components/Seo';
 import useReveal from '../components/useReveal';
 import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from '../config';
 
@@ -41,6 +42,7 @@ export default function Classes() {
 
   return (
     <>
+      <Seo title="Falls Prevention and Tai Chi Classes" description="Physiotherapist-led Steady and Stable falls prevention class and Tai Chi classes in Pencaitland, Humbie and Cousland, Midlothian. Times, venues and prices." path="/classes" />
       <section className="bg-navy py-20 text-white lg:py-28">
         <div className="container-x max-w-4xl">
           <p className="eyebrow text-white/70">Group classes</p>
