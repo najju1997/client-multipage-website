@@ -1,160 +1,88 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import logo from "../assets/everestphysiologo.png";
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import logo from '../assets/everestphysiologo.png';
+import Icon from './Icons';
+import { BOOKING_URL } from '../config';
 
-export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/classes', label: 'Classes' },
+  { to: '/about', label: 'About' },
+  { to: '/pricing', label: 'Pricing' },
+  { to: '/contact', label: 'Contact' },
+];
 
-  // Function to toggle mobile menu
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
+const linkCls = ({ isActive }) =>
+  `relative py-2 text-[15px] font-bold transition-colors ${
+    isActive ? 'text-brand' : 'text-navy hover:text-brand'
+  }`;
 
-  // Function to close mobile menu
-  const closeMenu = () => {
-    setIsOpen(false);
-  };
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
 
   return (
-    <header className="bg-white shadow-lg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ">
-        <nav className="flex items-center justify-between h-20">
-          <div className="flex-shrink-0">
-            <Link to="/" onClick={closeMenu}>
-              <img className="h-16" src={logo} alt="Logo" />
-            </Link>
-          </div>
-          <div className="-mr-2 flex md:hidden">
-            <button
-              onClick={toggleMenu}
-              type="button"
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:bg-gray-700 focus:text-white"
-              aria-controls="mobile-menu"
-              aria-expanded={isOpen ? "true" : "false"}
-            >
-              <span className="sr-only">Open main menu</span>
-              {isOpen ? (
-                <svg
-                  className="block h-6 w-6"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              ) : (
-                <svg
-                  className="block h-6 w-6"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M4 6h16M4 12h16m-7 6h7"
-                  />
-                </svg>
-              )}
-            </button>
-          </div>
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-center justify-end space-x-10 font-futurapt">
-              <Link
-                to="/"
-                className="text-gray-700 hover:text-gray-900 font-bold"
-                onClick={closeMenu}
-              >
-                Home
-              </Link>
+    <header
+      className={`sticky top-0 z-50 bg-white/90 backdrop-blur transition-shadow ${
+        scrolled ? 'shadow-card' : 'border-b border-line'
+      }`}
+    >
+      <div className="container-x flex h-[76px] items-center justify-between">
+        <Link to="/" className="flex items-center gap-3" aria-label="Everest Physiotherapy home">
+          <img src={logo} alt="" className="h-12 w-auto" />
+          <span className="hidden font-display text-lg font-semibold text-navy sm:block">Everest Physiotherapy</span>
+        </Link>
 
-              <Link
-                to="/about"
-                className="text-gray-700 hover:text-gray-900 font-bold"
-                onClick={closeMenu}
-              >
-                About
-              </Link>
-              <Link
-                to="/contact"
-                className="text-gray-700 hover:text-gray-900 font-bold"
-                onClick={closeMenu}
-              >
-                Contact
-              </Link>
-              <Link
-                to="/pricing"
-                className="text-gray-700 hover:text-gray-900 font-bold"
-                onClick={closeMenu}
-              >
-                Pricing
-              </Link>
-              <a
-                href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2_lncfjV2lDh7zH-1wOV3q2aG41YSm7gXDdxJ4mEizZN0q0_g1C0ed3wBGKEtPd-Gx5HWSlaEA"
-                target="_blank" rel="noopener noreferrer"
-                className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 font-bold"
-                onClick={closeMenu}
-              >
-                Book an Appointment
-              </a>
-            </div>
-          </div>
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+          {links.map((l) => (
+            <NavLink key={l.to} to={l.to} end={l.to === '/'} className={linkCls}>
+              {l.label}
+            </NavLink>
+          ))}
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-primary !min-h-[44px] !py-2">
+            Book an appointment
+          </a>
         </nav>
+
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full text-navy hover:bg-paper md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+        >
+          <Icon name={open ? 'close' : 'menu'} />
+        </button>
       </div>
 
-      {/* Mobile menu, show/hide based on menu state. */}
-      <div
-        className={`${isOpen ? "block" : "hidden"} md:hidden`}
-        id="mobile-menu"
-      >
-        <div className="font-futurapt px-2 pt-2 pb-3 space-y-1 sm:px-3">
-          <Link
-                to="/"
-                className="text-gray-700 hover:text-gray-900 block px-3 py-2 rounded-md text-base font-medium"
-                onClick={closeMenu}
-              >
-                Home
-              </Link>
-          <Link
-            to="/about"
-            className="text-gray-700 hover:text-gray-900 block px-3 py-2 rounded-md text-base font-medium"
-            onClick={closeMenu}
-          >
-            About
-          </Link>
-          <Link
-            to="/contact"
-            className="text-gray-700 hover:text-gray-900 block px-3 py-2 rounded-md text-base font-medium"
-            onClick={closeMenu}
-          >
-            Contact
-          </Link>
-          <Link
-            to="/pricing"
-            className="text-gray-700 hover:text-gray-900 block px-3 py-2 rounded-md text-base font-medium"
-            onClick={closeMenu}
-          >
-            Pricing
-          </Link>
-          <a
-            href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2_lncfjV2lDh7zH-1wOV3q2aG41YSm7gXDdxJ4mEizZN0q0_g1C0ed3wBGKEtPd-Gx5HWSlaEA"
-
-            className="bg-purple-600 text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-purple-700"
-            onClick={closeMenu}
-          >
-            Book an Appointment
+      <div id="mobile-menu" className={`${open ? 'block' : 'hidden'} border-t border-line bg-white md:hidden`}>
+        <nav className="container-x flex flex-col py-4" aria-label="Mobile">
+          {links.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.to === '/'}
+              className={({ isActive }) =>
+                `border-b border-line py-3.5 text-lg font-bold ${isActive ? 'text-brand' : 'text-navy'}`
+              }
+            >
+              {l.label}
+            </NavLink>
+          ))}
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4">
+            Book an appointment
           </a>
-        </div>
+        </nav>
       </div>
     </header>
   );

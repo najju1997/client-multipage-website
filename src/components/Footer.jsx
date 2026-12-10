@@ -1,140 +1,86 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
+import logo from '../assets/everestphysiologo.png';
+import Icon from './Icons';
+import { ADDRESS_LINES, EMAIL, PHONE_DISPLAY, PHONE_HREF, BOOKING_URL } from '../config';
 
-const Footer = () => {
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
+const toTop = () => window.scrollTo({ top: 0 });
+
+export default function Footer() {
   return (
-    <footer className="font-futurapt relative bg-[#f7f6f2] pt-8 pb-6">
-      <div className="container mx-auto px-8">
-        <div className="flex flex-wrap text-left lg:text-left">
-          {/* footer left, social media */}
-          <div className="w-full lg:w-6/12 px-4">
-            <h4 className="text-3xl font-semibold text-blueGray-700">Let's keep in touch!</h4>
-            <h5 className="text-lg mt-0 mb-2 text-blueGray-600">
-              Find us on any of these platforms, we respond 1-2 business days.
-            </h5>
-            <div className="mt-6 lg:mb-0 mb-6">
-              <button
-                className="bg-white text-lightBlue-400 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2"
-                type="button"
-              >
-                <i className="fab fa-twitter"></i>
-              </button>
-              <button
-                className="bg-white text-lightBlue-600 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2"
-                type="button"
-              >
-                <i className="fab fa-facebook-square"></i>
-              </button>
-              <button
-                className="bg-white text-pink-400 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2"
-                type="button"
-              >
-                <i className="fab fa-dribbble"></i>
-              </button>
-              <button
-                className="bg-white text-blueGray-800 shadow-lg font-normal h-10 w-10 items-center justify-center align-center rounded-full outline-none focus:outline-none mr-2"
-                type="button"
-              >
-                <i className="fab fa-github"></i>
-              </button>
-            </div>
+    <footer className="bg-navy text-white">
+      <div className="container-x grid gap-12 py-16 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <div className="flex items-center gap-3">
+            <span className="rounded-xl bg-white p-1.5">
+              <img src={logo} alt="" className="h-10 w-auto" />
+            </span>
+            <span className="font-display text-xl font-semibold text-white">Everest Physiotherapy</span>
           </div>
-
-          {/* footer right side */}
-          <div className="w-full lg:w-6/12 px-4">
-            <div className="flex flex-wrap items-top mb-6 lg:px-12">
-              {/* useful links */}
-              <div className="w-full lg:w-4/12 px-4 ml-auto"
-                  >
-                <span className="block uppercase text-blueGray-500 text-sm font-semibold mb-2">Useful Links</span>
-                <ul className="list-unstyled">
-                  <li>
-                    <Link
-                      className="text-blueGray-600 hover:text-blueGray-800 block pb-2 text-sm"
-                      to="/about"
-                      onClick={scrollToTop}
-                    >
-                      About Us
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      className="text-blueGray-600 hover:text-blueGray-800  block pb-2 text-sm"
-                      to="/contact"
-                      onClick={scrollToTop}
-                    >
-                      Location
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      className="text-blueGray-600 hover:text-blueGray-800 block pb-2 text-sm"
-                      to="/pricing"
-                      onClick={scrollToTop}
-                    >
-                      Pricing
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      to="/contact"
-                      className="text-blueGray-600 hover:text-blueGray-800 block pb-2 text-sm"
-                      onClick={scrollToTop}
-                    >
-                      Contact
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="w-full lg:w-8/12 px-4">
-
-              {/* contact info */}
-                <span className="block uppercase font-semibold text-blueGray-500 text-sm mb-2">Contact Info</span>
-                <a className='text-blueGray-600 hover:text-blueGray-800 block pb-2 text-sm'> 
-                  Cranstoun Hall, Pathhead, Midlothian, EH37 5RF<br />
-                  07939195465<br />
-                  theeverestphysiotherapy@gmail.com
-                </a>
-              </div>
-            </div>
-          </div>
+          <p className="mt-5 max-w-sm text-white/75">
+            Chartered, HCPC-registered physiotherapy and community movement classes across Midlothian and the Lothians.
+          </p>
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-light mt-7">
+            Book an appointment
+          </a>
         </div>
 
-        {/* copyright bottom */}
-        <hr className="my-6 border-blueGray-300" />
-        <div className="flex flex-wrap items-center md:justify-between justify-center">
-          <div className="w-full md:w-8/12 px-4 mx-auto text-center">
-            <div className="text-sm text-blueGray-500 font-semibold py-1">
-              Copyright © <span id="get-current-year">2024</span>
-              <a
-                className="text-blueGray-500 hover:text-gray-800"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {" "}
-                Everest Physiotherapy by {}
+        <div className="md:col-span-3">
+          <h2 className="font-sans text-sm font-bold uppercase tracking-[0.14em] text-white/60">Explore</h2>
+          <ul className="mt-5 space-y-3">
+            {[
+              ['/', 'Home'],
+              ['/classes', 'Group classes'],
+              ['/about', 'About'],
+              ['/pricing', 'Pricing'],
+              ['/contact', 'Contact'],
+            ].map(([to, label]) => (
+              <li key={to}>
+                <Link to={to} onClick={toTop} className="text-white/85 hover:text-white">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="md:col-span-4">
+          <h2 className="font-sans text-sm font-bold uppercase tracking-[0.14em] text-white/60">Contact</h2>
+          <ul className="mt-5 space-y-4 text-white/85">
+            <li className="flex gap-3">
+              <Icon name="pin" className="mt-1 h-5 w-5 shrink-0 text-white/60" />
+              <span>
+                {ADDRESS_LINES[0]}
+                <br />
+                {ADDRESS_LINES[1]}
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <Icon name="phone" className="mt-1 h-5 w-5 shrink-0 text-white/60" />
+              <a href={PHONE_HREF} className="hover:text-white">
+                {PHONE_DISPLAY}
               </a>
-              <a
-                href="https://ujjan.info"
-                className="text-red-400 hover:text-blueGray-800"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                devujjan
+            </li>
+            <li className="flex gap-3">
+              <Icon name="mail" className="mt-1 h-5 w-5 shrink-0 text-white/60" />
+              <a href={`mailto:${EMAIL}`} className="break-all hover:text-white">
+                {EMAIL}
               </a>
-              .
-            </div>
-          </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="container-x flex flex-col gap-2 py-6 text-sm text-white/60 md:flex-row md:justify-between">
+          <p>&copy; {new Date().getFullYear()} Everest Physiotherapy. All rights reserved.</p>
+          <p>
+            Website by{' '}
+            <a href="https://ujjan.info" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+              devujjan
+            </a>
+          </p>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

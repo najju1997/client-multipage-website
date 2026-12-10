@@ -1,30 +1,40 @@
-import { Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import Home from './pages/Home';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Pricing from './pages/Pricing';
-import Booking from './pages/Booking';
-import Navbar from './components/Header'
-import './index.css'
+import Classes from './pages/Classes';
+import Header from './components/Header';
 import Footer from './components/Footer';
-import { Analytics } from '@vercel/analytics/react';
+import './index.css';
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) window.scrollTo({ top: 0 });
+  }, [pathname, hash]);
+  return null;
+}
 
-function App() {
+export default function App() {
   return (
     <div className="App">
-      <Navbar />
-      <Routes> 
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/pricing" element={<Pricing />} />
-        <Route path="/booking" element={<Booking />} />
-      </Routes>
+      <ScrollToTop />
+      <Header />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/classes" element={<Classes />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </main>
       <Footer />
       <Analytics />
     </div>
   );
 }
-
-export default App;
